@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minesweeper</title>
+    <meta name="description" content="Classic Minesweeper with custom difficulty, leaderboard, and dark mode." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>💣 Minesweeper</h1>
+        <button id="themeBtn" class="btn">🌙 Dark</button>
+      </header>
+      <main class="main">
+        <section class="panel">
+          <div class="controls">
+            <div class="difficulty" id="difficulty">
+              <button data-diff="beginner" class="chip active">Beginner</button>
+              <button data-diff="intermediate" class="chip">Intermediate</button>
+              <button data-diff="expert" class="chip">Expert</button>
+              <button data-diff="custom" class="chip">Custom</button>
+            </div>
+            <div class="custom" id="customCfg" hidden>
+              <label>Rows<input type="number" id="cRows" value="12" min="5" max="30" /></label>
+              <label>Cols<input type="number" id="cCols" value="12" min="5" max="30" /></label>
+              <label>Mines<input type="number" id="cMines" value="20" min="1" /></label>
+              <button id="applyBtn" class="btn primary">Apply</button>
+            </div>
+            <div class="hud">
+              <div class="counter" id="mineCount">💣 010</div>
+              <button id="resetBtn" class="face" aria-label="Reset">🙂</button>
+              <div class="counter" id="timer">⏱ 000</div>
+            </div>
+          </div>
+          <div class="board-wrap">
+            <div id="board" class="board"></div>
+          </div>
+          <p class="hint">Left-click to reveal. Right-click to flag. First click is always safe.</p>
+        </section>
+        <aside class="panel sidebar">
+          <h2>🏆 Leaderboard</h2>
+          <p class="muted" id="leaderKey">beginner</p>
+          <ol id="leaders" class="leaders"></ol>
+          <button id="clearLeaders" class="link">Clear scores</button>
+        </aside>
+      </main>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
+
